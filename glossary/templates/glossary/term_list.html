@@ -1,0 +1,24 @@
+{% extends 'glossary/base.html' %}
+
+{% block title %}Каталог{% endblock %}
+
+{% block content %}
+    <div class="page-heading">
+        <h1>Каталог терминов</h1>
+        <a class="button" href="{% url 'add_term' %}">Добавить термин</a>
+    </div>
+    <div class="term-list">
+        {% for entry in terms %}
+            <article class="panel term-card">
+                <p class="topic-label">{{ entry.topic.name }}</p>
+                <h2>{{ entry.term }}</h2>
+                <p class="definition">{{ entry.definition }}</p>
+            </article>
+        {% empty %}
+            <section class="panel empty-state">
+                <h2>В каталоге пока нет терминов</h2>
+                <p>Каждый термин относится к теме. Если нужной темы ещё нет, <a href="{% url 'add_topic' %}">создайте её</a>.</p>
+            </section>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'glossary/base.html' %}
+
+{% block title %}Новый термин{% endblock %}
+
+{% block content %}
+    <h1>Добавить термин</h1>
+    <form class="panel entry-form" method="post">
+        {% csrf_token %}
+        <div class="field">
+            <label for="term">Название термина</label>
+            <p class="hint" id="term-hint">До 100 символов.</p>
+            <input id="term" name="term" type="text" value="{{ term }}" required
+                   aria-describedby="term-hint{% if errors.term %} term-error{% endif %}"{% if errors.term %} aria-invalid="true"{% endif %}>
+            {% if errors.term %}<p class="field-error" id="term-error">{{ errors.term }}</p>{% endif %}
+        </div>
+        <div class="field">
+            <label for="definition">Определение</label>
+            <p class="hint" id="definition-hint">До 1000 символов.</p>
+            <textarea id="definition" name="definition" rows="5" required
+                      aria-describedby="definition-hint{% if errors.definition %} definition-error{% endif %}"{% if errors.definition %} aria-invalid="true"{% endif %}>{{ definition }}</textarea>
+            {% if errors.definition %}<p class="field-error" id="definition-error">{{ errors.definition }}</p>{% endif %}
+        </div>
+        <div class="field">
+            <label for="topic_id">Тема</label>
+            <select id="topic_id" name="topic_id" required
+                    {% if not topics %}disabled aria-describedby="no-topics{% if errors.topic_id %} topic-error{% endif %}"{% elif errors.topic_id %}aria-describedby="topic-error"{% endif %}{% if errors.topic_id %} aria-invalid="true"{% endif %}>
+                <option value="">Выберите тему</option>
+                {% for topic in topics %}
+                    <option value="{{ topic.id }}"{% if selected_topic_id == topic.id %} selected{% endif %}>{{ topic.name }}</option>
+                {% endfor %}
+            </select>
+            {% if errors.topic_id %}<p class="field-error" id="topic-error">{{ errors.topic_id }}</p>{% endif %}
+            {% if not topics %}
+                <p class="hint" id="no-topics">Тем пока нет. <a href="{% url 'add_topic' %}">Создайте тему</a>, чтобы сохранить термин.</p>
+            {% endif %}
+        </div>
+        <div class="form-actions">
+            <button class="button" type="submit"{% if not topics %} disabled{% endif %}>Сохранить термин</button>
+            <a href="{% url 'term_list' %}">К каталогу</a>
+        </div>
+    </form>
+{% endblock %}

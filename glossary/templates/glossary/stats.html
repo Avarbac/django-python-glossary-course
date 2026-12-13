@@ -1,0 +1,41 @@
+{% extends 'glossary/base.html' %}
+
+{% block title %}Статистика{% endblock %}
+
+{% block content %}
+    <h1>Статистика</h1>
+    <dl class="totals">
+        <div class="panel total">
+            <dt>Всего тем</dt>
+            <dd>{{ topic_count }}</dd>
+        </div>
+        <div class="panel total">
+            <dt>Всего терминов</dt>
+            <dd>{{ term_count }}</dd>
+        </div>
+    </dl>
+
+    <h2>Термины по темам</h2>
+    {% if topic_stats %}
+        <div class="panel table-panel">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Тема</th>
+                        <th scope="col">Терминов</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for topic, count in topic_stats %}
+                        <tr>
+                            <th scope="row">{{ topic.name }}</th>
+                            <td>{{ count }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="panel empty-state">Тем пока нет. <a href="{% url 'add_topic' %}">Добавить тему</a>.</p>
+    {% endif %}
+{% endblock %}

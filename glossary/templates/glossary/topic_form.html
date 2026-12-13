@@ -1,0 +1,21 @@
+{% extends 'glossary/base.html' %}
+
+{% block title %}Новая тема{% endblock %}
+
+{% block content %}
+    <h1>Добавить тему</h1>
+    <form class="panel entry-form" method="post">
+        {% csrf_token %}
+        <div class="field">
+            <label for="name">Название темы</label>
+            <p class="hint" id="name-hint">До 80 символов.</p>
+            <input id="name" name="name" type="text" value="{{ name }}" required
+                   aria-describedby="name-hint{% if error %} name-error{% endif %}"{% if error %} aria-invalid="true"{% endif %}>
+            {% if error %}<p class="field-error" id="name-error">{{ error }}</p>{% endif %}
+        </div>
+        <div class="form-actions">
+            <button class="button" type="submit">Сохранить тему</button>
+            <a href="{% url 'term_list' %}">К каталогу</a>
+        </div>
+    </form>
+{% endblock %}
